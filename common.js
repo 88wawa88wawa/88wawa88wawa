@@ -284,6 +284,7 @@ async function copyText(text) {
   if (!S || !S.enabled || !(S.months || []).length) { sec.hidden = true; return; }
   const norm = { "◎": "◎", "〇": "〇", "○": "〇", "◯": "〇", "△": "△", "×": "×", "✕": "×", "x": "×", "X": "×" };
   const info = { "◎": ["s-a", "余裕があります"], "〇": ["s-b", "受付可能です"], "△": ["s-c", "内容により受付可能です"], "×": ["s-d", "受付不可"] };
+  const nt = S.notice;
   const ms = S.months.map(m => {
     const mm = /^(\d{4})-(\d{1,2})$/.exec(m.month || "");
     const st = norm[String(m.status || "").trim()];
@@ -295,7 +296,8 @@ async function copyText(text) {
   const legend = ["◎", "〇", "△", "×"].map(k => '<li><span class="sch-s mini ' + info[k][0] + '" aria-hidden="true">' + k + "</span>" + info[k][1] + "</li>").join("");
   list.innerHTML = '<table class="sch"><caption class="sr">月ごとの受付状況</caption><thead><tr><th scope="row" class="sch-k">納期</th>' + head +
     '</tr></thead><tbody><tr><th scope="row" class="sch-k">受付</th>' + cells + "</tr></tbody></table>" +
-    '<ul class="sch-legend">' + legend + "</ul>" + (memos ? '<ul class="sch-memo">' + memos + "</ul>" : "");
+    '<ul class="sch-legend">' + legend + "</ul>" + (memos ? '<ul class="sch-memo">' + memos + "</ul>" : "") +
+    (nt && nt.text ? '<div class="sch-notice">' + (nt.title ? '<p class="sch-nt">' + esc(nt.title) + "</p>" : "") + "<p>" + esc(nt.text) + "</p></div>" : "");
   const u = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(S.updated || "");
   if (u) $("#schedUpdated").textContent = "（" + Number(u[2]) + "月" + Number(u[3]) + "日 更新）";
 })();

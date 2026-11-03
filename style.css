@@ -480,3 +480,8 @@ img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-
   nav ul{gap:0}
   nav ul a{padding:.35rem .5rem;font-size:.8rem}
 }
+
+/* ---- スケジュール：お休みのお知らせ ---- */
+.sch-notice{margin-top:16px;padding:12px 16px;border:3px dashed var(--ink);border-radius:18px;background:var(--yellow-soft)}
+.sch-notice p{margin:0;white-space:pre-line}
+.sch-notice .sch-nt{font-weight:900;margin-bottom:4px}
