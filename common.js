@@ -1,6 +1,8 @@
 /* 共通の動き（作品の表示・スライド・拡大・連絡先・ポップアップ）。通常は編集しません */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// ページのアドレスの末尾に ?nolazy を付けると、画像を最初から全部読み込みます（ページ全体のスクリーンショット用）
+const LAZY = /[?&]nolazy\b/.test(location.search) ? "eager" : "lazy";
 const isUrl = u => /^https?:\/\//.test(u || "");
 // サイト内のページ（works.html#tag=... など）や、ファイルのパスも、リンクとして使えるようにする
 const isLink = u => isUrl(u) || /^(?:[\w\-./]+\.(?:html|png|jpe?g|gif|webp|pdf|zip|psd|clip)|#|\.\/|[\w\-]+\/)/i.test(u || "");
@@ -28,10 +30,10 @@ document.querySelectorAll("[data-sitename]").forEach(el => el.textContent = CONF
 const isVid = p => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(p || "");
 function thumbInner(it) {
   if (!it.src) return "COMING SOON";
-  if (!isVid(it.src)) return '<img src="' + esc(it.src) + '" alt="' + esc(it.title) + '" loading="lazy">';
+  if (!isVid(it.src)) return '<img src="' + esc(it.src) + '" alt="' + esc(it.title) + '" loading="' + LAZY + '">';
   // 動画：poster があればその画像、なければ動画の最初の1コマを出す
   return (it.poster
-    ? '<img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '" loading="lazy">'
+    ? '<img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '" loading="' + LAZY + '">'
     : '<video src="' + esc(it.src) + '#t=0.1" muted playsinline preload="metadata" tabindex="-1" aria-label="' + esc(it.title) + '"></video>') +
     '<span class="play" aria-hidden="true">&#9654;</span>';
 }
