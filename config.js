@@ -293,7 +293,7 @@ const BULK = [
 const CAMPAIGN = {
   enabled: true,                    // false にするとキャンペーンを止められます
   name: "HP公開記念キャンペーン",
-  rate: 0.15,                       // 0.15 = 15%OFF（イラストもLive2Dも、合計に対してかかります）
+  rate: 0.2,                        // 0.2 = 20%OFF（イラストもLive2Dも、合計に対してかかります）
   endDate: "2026-11-30",            // 最終日
   withLive2dSenchaku: false         // Live2Dの先着特典と一緒に使えるか（false＝どちらか一方）
 };
