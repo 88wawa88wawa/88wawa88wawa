@@ -2,6 +2,22 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const isUrl = u => /^https?:\/\//.test(u || "");
+// サイト内のページ（works.html#tag=... など）や、ファイルのパスも、リンクとして使えるようにする
+const isLink = u => isUrl(u) || /^(?:[\w\-./]+\.(?:html|png|jpe?g|gif|webp|pdf|zip|psd|clip)|#|\.\/|[\w\-]+\/)/i.test(u || "");
+const extAttr = u => isUrl(u) ? ' target="_blank" rel="noopener noreferrer"' : "";
+// 量産依頼の、ボタン（ご依頼・テンプレート・サンプル）。カードと、拡大表示の両方で使います
+function bulkButtons(b) {
+  const out = [];
+  if (isUrl(b.url)) out.push('<a class="btn pink" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">ご依頼はこちら！</a>');
+  if (b.template) {
+    // 画像などのファイルなら、そのままダウンロード。Xなどのリンクなら、そのページを開く
+    out.push(isUrl(b.template)
+      ? '<a class="btn white" href="' + esc(b.template) + '" target="_blank" rel="noopener noreferrer">テンプレートを見る</a>'
+      : '<a class="btn white" href="' + esc(b.template) + '" download>テンプレートをダウンロード</a>');
+  }
+  if (isLink(b.sample)) out.push('<a class="btn white" href="' + esc(b.sample) + '"' + extAttr(b.sample) + ">サンプルを見る</a>");
+  return out;
+}
 const reduceMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const BULK_LIST = typeof BULK !== "undefined" ? BULK : [];
 
@@ -63,16 +79,37 @@ function worksHTML(list) { // list: [{ w: 作品, i: WORKSの中での番号 }]
   const sec = $("#bulk"), track = $("#bulkTrack");
   if (!sec || !track) return;
   if (!BULK_LIST.length) { sec.hidden = true; return; }
-  track.innerHTML = BULK_LIST.map((b, i) =>
-    '<article class="bcard">' +
-    '<button type="button" class="thumb-btn" data-lb="b:' + i + '" aria-label="' + esc(b.title) + 'を大きく見る"><span class="thumb">' + thumbInner(b) + "</span></button>" +
-    '<div class="bcard-body"><h3 class="bcard-title">' + esc(b.title) + "</h3>" +
-    (b.desc ? '<p class="bcard-desc">' + esc(b.desc) + "</p>" : "") +
-    (isUrl(b.url)
-      ? '<a class="btn pink" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">ご依頼はこちら！</a>'
-      : '<span class="btn off">準備中（リンク未設定）</span>') +
-    "</div></article>"
-  ).join("");
+  track.innerHTML = BULK_LIST.map((b, i) => {
+    const pics = b.src ? [b.src].concat(Array.isArray(b.more) ? b.more.filter(Boolean) : []) : [];
+    const multi = pics.length > 1;
+    const slides = (pics.length ? pics : [""]).map((p, k) =>
+      '<button type="button" class="thumb-btn bslide" data-lb="b:' + i + ":" + k + '" aria-label="' + esc(b.title) + "を大きく見る" + (multi ? "（" + (k + 1) + "枚目）" : "") + '"><span class="thumb">' +
+      thumbInner({ title: b.title, src: p, poster: k === 0 ? b.poster : "" }) + "</span></button>").join("");
+    const btns = bulkButtons(b);
+    return '<article class="bcard">' +
+      '<div class="bimgs-wrap"><div class="bimgs">' + slides + "</div>" +
+      (multi ? '<button type="button" class="bimg-arrow prev" data-bstep="-1" aria-label="前の画像">&#8249;</button>' +
+               '<button type="button" class="bimg-arrow next" data-bstep="1" aria-label="次の画像">&#8250;</button>' +
+               '<span class="bimg-count">1 / ' + pics.length + "</span>" : "") + "</div>" +
+      '<div class="bcard-body"><h3 class="bcard-title">' + esc(b.title) + "</h3>" +
+      (b.desc ? '<p class="bcard-desc">' + esc(b.desc) + "</p>" : "") +
+      '<div class="bcard-actions">' + (btns.length ? btns.join("") : '<span class="btn off">準備中（リンク未設定）</span>') + "</div>" +
+      "</div></article>";
+  }).join("");
+  // カードの中の画像のスライド（矢印・枚数の表示）
+  track.addEventListener("click", e => {
+    const a = e.target.closest("[data-bstep]");
+    if (!a) return;
+    const box = a.closest(".bimgs-wrap").querySelector(".bimgs");
+    box.scrollBy({ left: Number(a.dataset.bstep) * box.clientWidth, behavior: reduceMotion() ? "auto" : "smooth" });
+  });
+  track.addEventListener("scroll", e => {
+    const box = e.target;
+    if (!box.classList || !box.classList.contains("bimgs")) return;
+    const n = box.children.length, k = Math.min(n - 1, Math.round(box.scrollLeft / Math.max(1, box.clientWidth)));
+    const c = box.parentNode.querySelector(".bimg-count");
+    if (c) c.textContent = (k + 1) + " / " + n;
+  }, true);
   const prev = $("#bulkPrev"), next = $("#bulkNext"), nav = $("#bulkNav");
   const step = () => { const c = track.querySelector(".bcard"); return c ? c.getBoundingClientRect().width + 22 : 300; };
   const update = () => {
@@ -124,18 +161,17 @@ function worksHTML(list) { // list: [{ w: 作品, i: WORKSの中での番号 }]
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-lb]");
     if (!t) return;
-    const [kind, idx] = t.dataset.lb.split(":");
+    const [kind, idx, start] = t.dataset.lb.split(":");
     const it = (kind === "b" ? BULK_LIST : WORKS)[Number(idx)];
     if (!it) return;
     imgs = it.src ? [it.src].concat(Array.isArray(it.more) ? it.more.filter(Boolean) : []) : [];
     loopOn = it.loop !== false;   // loop: false を書くと、ループしません
-    pos = 0; show(it.title);
+    pos = Math.max(0, Math.min(imgs.length - 1, Number(start) || 0)); show(it.title);
     $("#lbTitle").textContent = it.title;
     const tag = kind === "b" ? "量産依頼" : it.tag;
     const tg = $("#lbTag"); tg.textContent = tag || ""; tg.hidden = !tag;
     const d = $("#lbDesc"); d.textContent = it.desc || ""; d.hidden = !it.desc;
-    $("#lbActions").innerHTML = (kind === "b" && isUrl(it.url))
-      ? '<a class="btn pink" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">ご依頼はこちら！</a>' : "";
+    $("#lbActions").innerHTML = kind === "b" ? bulkButtons(it).join("") : "";
     box.showModal(); root.classList.add("no-scroll"); box.scrollTop = 0;
   });
   $("#lightboxClose").addEventListener("click", () => box.close());

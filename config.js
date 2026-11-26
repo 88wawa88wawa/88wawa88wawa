@@ -46,17 +46,17 @@ const CONFIG = {
 //       一覧には動画の最初の1コマと▶が出て、拡大表示で再生されます。一覧の絵を別にしたいときは poster: "images/anim01.png" を足します。
 const WORKS = [
 
-{ title: "立ち絵", tag: "等身",     src: "illust/illust28_a.jpg", more: [illust/illust28_b.jpg], 
+{ title: "立ち絵", tag: "等身",     src: "illust/illust28_a.jpg", more: ["illust/illust28_b.jpg"], 
 desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しました。\n" +
 "キャラデザから担当しましたが、こういう風がいいと頂いたデザイン案から可愛くて、こちらとしても好きな要素しかなく大変楽しく描かせて頂きました！眼帯差分もあります♪" +
 "天使ねこちゃんのマスコットが特にお気に入りです！わわにマスコットキャラを作らせるとき、お任せだと大体こんな感じの子ができると思います。" },
 
-{ title: "立ち絵", tag: "等身", src: "illust/illust29_a.jpg", more: [illust/illust29_b.jpg, illust/illust29_c.jpg, illust/illust29_d.jpg],
+{ title: "立ち絵", tag: "等身", src: "illust/illust29_a.jpg", more: ["illust/illust29_b.jpg", "illust/illust29_c.jpg", "illust/illust29_d.jpg"],
   desc: "個人用立ち絵を制作しました。\n" +
   "大好き&得意な中性的なお姿のご依頼でした。表情差分もあります！笑顔がお気に入り！\n" +
   "こちらもキャラデザから担当させて頂きました。後ろだけ長い髪が好きで割と案として出しがちです…！" },
 
-{ title: "ロゴ", tag: "その他", src: "logo01.jpg", more: [],
+{ title: "ロゴ", tag: "その他", src: "other/logo01.jpg", more: [],
   desc: "個人勢　ちょこ様のロゴを制作しました。\n" +
   "立ち絵も担当させていただいたので、そちらに合わせたカラーリングとモチーフを取り入れてポップに仕上げました！\n" +
   "今デザイン系はいったん受付停止中なのですが時々お問い合わせ頂けて嬉しいです♪状況によってはお受付もできると思いますのでもし気になってくれた方は一度お問い合わせくださいね！" },    
@@ -144,7 +144,7 @@ desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しまし�
     "大きなけもみみとしっぽが可愛らしいお姿のライバー様です！リスナーさんからプレゼントをもらいお祝いされて目を潤ませている様子を描かせていただきました。\n" +
     "鳥居と桜、かわいらしい狐のマスコットキャラも描かせていただいてとても楽しかったです！" },
 
-  { title: "一枚絵", tag: "等身",     src: "illust/illust18_a.jpg", more: [illust/illust18_b.jpg], 
+  { title: "一枚絵", tag: "等身",     src: "illust/illust18_a.jpg", more: ["illust/illust18_b.jpg"], 
     desc: "個人勢　星乃音澪月様の一枚絵を制作しました。\n" +
     "お姉さん系の方からのご依頼はあまり無かったので、大変楽しく描かせていただきました。昼と夜の差分があります！2026年は水着イラストをいろいろと描かせて頂きました。楽しかった！" },
 
@@ -161,7 +161,7 @@ desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しまし�
     desc: "ゆきノ。様の「白い雪のプリンセスは」の歌ってみた用イラストを制作しました。\n" +
     "-Re:incarnation-Verのサムネに寄せ、かつ自分の絵柄で描かせていただきました。たいへん素敵な歌声なのでぜひ聴きに行ってくださいませ！" },
 
-  { title: "配信用立ち絵", tag: "等身",     src: "illust/illust05.jpg", more: [], 
+  { title: "配信用立ち絵", tag: "等身",     src: "illust/illust05.png", more: [], 
     desc: "配信用立ち絵を制作しました。\n" +
     "元となる顔回りとぬいぐるみのデザインはある状態で衣装等ご希望に合わせて補完させていただきました。元のお姿の可愛さもあいまって雰囲気を合わせて可愛く元気にお仕立てさせていただきました！" },
 
@@ -194,7 +194,7 @@ desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しまし�
     desc: "簡易描写のサンプルです！\n" +
     "簡易イラストはこういう感じに単色+目の色程度でしたら数百円～数千円で描けますのでぜひご希望の描写範囲に合わせてご相談ください〇" },
   
-  { title: "魂募集IRIAM用立ち絵", tag: "等身",     src: " illust/illust20.jpg", more: [], 
+  { title: "魂募集IRIAM用立ち絵", tag: "等身",     src: "illust/illust20.jpg", more: [], 
     desc: "魂募集に出したIRIAM用立ち絵です。\n" +
     "デザインに好きな雰囲気を詰め込んだので今でも大好きな立ち絵です！細部までお気に入りです。残念ながらデビューする姿を見ることは出来なかったのですが、今後もサンプルではバンバン押し出していきたいです。" },
 
@@ -234,19 +234,19 @@ desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しまし�
 
 
 
-  { title: "水着量産実績一覧", tag: "量産依頼",     src: "ryousan/mizugi01.jpg", more: [ ], 
+  { title: "水着量産実績一覧", tag: "量産依頼",     src: "ryousan/mizugi01.jpg", more: [], 
     desc: "水着量産依頼の実績です。\n" +
     "モデル：ねこのぶん様" +
     "受注受付期間少ない中になってしまったのですがご依頼いただきありがたかったです…！こちらも来年も受注していきたいです！" },
 
-  { title: "クリスマス量産実績一覧(2025)", tag: "量産依頼",     src: "ryousan/xmas01_a.jpg", more: [ryousan/xmas01_b.jpg, ryousan/xmas01_c.jpg, ryousan/xmas01_d.jpg, ryousan/xmas01_e.jpg, ryousan/xmas01_f.jpg, ryousan/xmas01_g.jpg, ryousan/xmas01_h.jpg, ryousan/xmas01_i.jpg, ryousan/xmas01_j.jpg], 
+  { title: "クリスマス量産実績一覧(2025)", tag: "量産依頼",     src: "ryousan/xmas01_a.jpg", more: ["ryousan/xmas01_b.jpg", "ryousan/xmas01_c.jpg", "ryousan/xmas01_d.jpg", "ryousan/xmas01_e.jpg", "ryousan/xmas01_f.jpg", "ryousan/xmas01_g.jpg", "ryousan/xmas01_h.jpg", "ryousan/xmas01_i.jpg", "ryousan/xmas01_j.jpg"], 
     desc: "2025年にクリスマス量産依頼を頂いた皆様です！\n" +
     "モデル：①宙星ごま様②蝕夢夜薇様③恋々様④Lukaちゃん様⑤ねこのぶん様⑥わためふぅ様⑦有栖ゆずな様⑧知見ちら様⑨灘波モモコ様⑩花唄ライラ様" +
     "お気に入りの量産なので今後もクリスマスの時期には受注していきたいです！" },
 
 
 
-  { title: "マイクラスキン", tag: "その他", src: "skin01.jpg", more: [],
+  { title: "マイクラスキン", tag: "その他", src: "other/skin01.jpg", more: [],
     desc: "個人勢　神崎妖琥様のマイクラスキンを作成しました。\n" +
     "飾りがたくさんついたゴージャスなお衣装なのですが、可能な限り1ドット1ドット落とし込みました！特に頭の悪魔の羽の要素がドット絵でもちゃんとそう見えるような出来になって嬉しかったです。\n" +
     "実はドット絵もやっております！！ドット絵好きなのでもっともっとご依頼が欲しい…今マウスカーソルとかも考えてます。歩行グラフィックとかも趣味で何度か作成経験あります！\n" + 
@@ -270,13 +270,20 @@ desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しまし�
 
 // 量産依頼。トップの「量産依頼」に、カードとして並びます。
 // 1件だけのときは中央に出ます。2件以上になると、左右にスライドする形になり、矢印が出ます。
-// title：題名 ／ desc：軽い説明 ／ src：イラストのパス ／ url：Xの投稿のURL（「ご依頼はこちら！」の行き先）
+// title：題名 ／ desc：軽い説明（\n で改行できます）
+// src：1枚目の画像のパス ／ more：2枚目以降の画像（省略できます）。例 more: ["ryousan/xmas_b.png", "ryousan/xmas_c.png"]
+//       2枚以上あると、カードの中で、左右にスライドして見られます（丸い矢印と「1 / 3」が出ます）。
+// url：Xの投稿のURL（「ご依頼はこちら！」の行き先）
+// sample：サンプルのリンク（省略できます）。Xのリンクのほか、サイト内（例 "works.html#tag=量産依頼"）も書けます
+// template：テンプレート（省略できます）。画像のパス（例 "ryousan/xmas_orderseet.png"）にすると、押すとそのままダウンロードされます。
+//           Xなどのリンク（https://〜）にすると、「テンプレートを見る」ボタンになり、そのページが開きます
 // 増やすときは、下の「// 」を消して使ってください（行の最初の「// 」だけを消します）。足りなければ、同じ形で1行ずつ足せます。
+// ※ パスは、\ ではなく / で区切ってください（\r などは、別の意味の文字になってしまいます）
 const BULK = [
-  { title: "クリスマス量産", desc: "こちらもセール対象です！", src: "ryousan\ryousan_xmas_sample.png", url: "" },
-  // { title: "量産依頼 サンプル 02", desc: "ここに軽い説明が入ります。", src: "", url: "" },
-  // { title: "量産依頼 サンプル 03", desc: "ここに軽い説明が入ります。", src: "", url: "" },
-  // { title: "量産依頼 サンプル 04", desc: "ここに軽い説明が入ります。", src: "", url: "" },
+  { title: "クリスマス量産", desc: "こちらもセール対象です！",
+    src: "ryousan/xmas_sample.png", more: ["ryousan/xmas_information.png"],
+    url: "", sample: "", template: "ryousan/xmas_orderseet.PNG" },
+  // { title: "量産依頼 サンプル 02", desc: "ここに軽い説明が入ります。", src: "", more: [], url: "", sample: "", template: "" },
 ];
 
 // キャンペーン（HP公開記念の割引）。見積もりの「キャンペーン割引」のチェックと、期限つきの「キャンペーン中」表示になります。
