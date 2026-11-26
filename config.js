@@ -274,15 +274,16 @@ desc: "個人勢　ちょこ様のIRIAM等使用の立ち絵を制作しまし�
 // src：1枚目の画像のパス ／ more：2枚目以降の画像（省略できます）。例 more: ["ryousan/xmas_b.png", "ryousan/xmas_c.png"]
 //       2枚以上あると、カードの中で、左右にスライドして見られます（丸い矢印と「1 / 3」が出ます）。
 // url：Xの投稿のURL（「ご依頼はこちら！」の行き先）
-// sample：サンプルのリンク（省略できます）。Xのリンクのほか、サイト内（例 "works.html#tag=量産依頼"）も書けます
-// template：テンプレート（省略できます）。画像のパス（例 "ryousan/xmas_orderseet.png"）にすると、押すとそのままダウンロードされます。
+// sample：サンプルのリンク（省略できます）。Xのリンクのほか、サイト内も書けます。
+//         "works.html#tag=量産依頼"（その種類の一覧）／ "works.html#work=作品のタイトル"（その作品を、拡大表示で開く。タイトルは WORKS の title と一字違わず）
+// template：テンプレート（省略できます。カードの上には出ず、「もっと見る」を押した拡大表示の中に出ます）。画像のパス（例 "ryousan/xmas_orderseet.png"）にすると、押すとそのままダウンロードされます。
 //           Xなどのリンク（https://〜）にすると、「テンプレートを見る」ボタンになり、そのページが開きます
 // 増やすときは、下の「// 」を消して使ってください（行の最初の「// 」だけを消します）。足りなければ、同じ形で1行ずつ足せます。
 // ※ パスは、\ ではなく / で区切ってください（\r などは、別の意味の文字になってしまいます）
 const BULK = [
   { title: "クリスマス量産", desc: "こちらもセール対象です！",
     src: "ryousan/xmas_sample.png", more: ["ryousan/xmas_information.png"],
-    url: "", sample: "", template: "ryousan/xmas_orderseet.PNG" },
+    url: "", sample: "works.html#work=クリスマス量産実績一覧(2025)", template: "ryousan/xmas_orderseet.PNG" },
   // { title: "量産依頼 サンプル 02", desc: "ここに軽い説明が入ります。", src: "", more: [], url: "", sample: "", template: "" },
 ];
 

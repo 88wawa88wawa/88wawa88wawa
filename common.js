@@ -6,10 +6,12 @@ const isUrl = u => /^https?:\/\//.test(u || "");
 const isLink = u => isUrl(u) || /^(?:[\w\-./]+\.(?:html|png|jpe?g|gif|webp|pdf|zip|psd|clip)|#|\.\/|[\w\-]+\/)/i.test(u || "");
 const extAttr = u => isUrl(u) ? ' target="_blank" rel="noopener noreferrer"' : "";
 // 量産依頼の、ボタン（ご依頼・テンプレート・サンプル）。カードと、拡大表示の両方で使います
-function bulkButtons(b) {
+function bulkButtons(b, cardIndex) {
+  const card = cardIndex !== undefined;   // カードの上（一覧）のときは、テンプレートは出さず、「もっと見る」を出す
   const out = [];
+  if (card && (b.src || b.template)) out.push('<button type="button" class="btn white" data-lb="b:' + cardIndex + ':0">もっと見る</button>');
   if (isUrl(b.url)) out.push('<a class="btn pink" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">ご依頼はこちら！</a>');
-  if (b.template) {
+  if (b.template && !card) {
     // 画像などのファイルなら、そのままダウンロード。Xなどのリンクなら、そのページを開く
     out.push(isUrl(b.template)
       ? '<a class="btn white" href="' + esc(b.template) + '" target="_blank" rel="noopener noreferrer">テンプレートを見る</a>'
@@ -85,7 +87,7 @@ function worksHTML(list) { // list: [{ w: 作品, i: WORKSの中での番号 }]
     const slides = (pics.length ? pics : [""]).map((p, k) =>
       '<button type="button" class="thumb-btn bslide" data-lb="b:' + i + ":" + k + '" aria-label="' + esc(b.title) + "を大きく見る" + (multi ? "（" + (k + 1) + "枚目）" : "") + '"><span class="thumb">' +
       thumbInner({ title: b.title, src: p, poster: k === 0 ? b.poster : "" }) + "</span></button>").join("");
-    const btns = bulkButtons(b);
+    const btns = bulkButtons(b, i);
     return '<article class="bcard">' +
       '<div class="bimgs-wrap"><div class="bimgs">' + slides + "</div>" +
       (multi ? '<button type="button" class="bimg-arrow prev" data-bstep="-1" aria-label="前の画像">&#8249;</button>' +
@@ -347,4 +349,15 @@ async function copyText(text) {
     '<p class="skeb-d">Skebでも、ご依頼をお受けしています。</p>' +
     '<a class="btn white" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">Skebでご依頼する</a>';
   el.hidden = false;
+})();
+
+/* ---------- works.html#work=作品のタイトル で、その作品を、拡大表示で開く ---------- */
+(function initWorkLink() {
+  const m = /^#work=(.+)$/.exec(decodeURIComponent(location.hash || ""));
+  if (!m || typeof WORKS === "undefined" || !$("#lightbox")) return;
+  const i = WORKS.findIndex(w => w.title === m[1]);
+  if (i < 0) return;
+  const b = document.createElement("button");
+  b.hidden = true; b.dataset.lb = "w:" + i;
+  document.body.appendChild(b); b.click(); b.remove();
 })();
