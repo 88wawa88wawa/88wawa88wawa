@@ -342,10 +342,10 @@ const SCHEDULE = {
   },
   updated: "2026-12-01",     // 最後に更新した日
   months: [
-    { month: "2026-11", status: "△", memo: "短納期1件まだいけそうです" },
     { month: "2026-12", status: "〇", memo: "まだ余裕あります" },
     { month: "2027-01", status: "◎", memo: "" },
     { month: "2027-02", status: "◎", memo: "" },
-    { month: "2027-03", status: "◎", memo: "" }
+    { month: "2027-03", status: "◎", memo: "" },
+    { month: "2027-04", status: "◎", memo: "" }
   ]
 };
